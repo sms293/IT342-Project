@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en-us">
 
 <head>
@@ -8,6 +7,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/main.css">
+    <script src="scripts/main.js" defer></script>
 </head>
 
 <body>
@@ -20,25 +20,78 @@
                         aria-label="Search through site content" />
                 </search>
             </li>
-            <li><a href="#">Matches </a></li>
-            <li><a href="#">Standings</a></li>
-            <li><a href="login.html">Login</a></li>
+            <li><a href="#matches">Matches</a></li>
+            <li><a href="#standingsList">Standings</a></li>
+            <li><a
+                    href="https://us-east-12261lilpv.auth.us-east-1.amazoncognito.com/login?client_id=2mh9909jv88nuc20ok224i8ggg&response_type=code&scope=email+openid+phone&redirect_uri=https%3A%2F%2Fd23jlebrzve8mn.cloudfront.net%2Findex.html">Login</a>
+            </li>
         </ul>
     </nav>
+
+    <p id="status">You are not logged in.</p>
+    <section class="favorites" id="favoritesSection" style="display: none;">
+        <h2>My Favorite Teams</h2>
+        <div id="favoritesList" class="favorites-grid"></div>
+    </section>
+
     <section class="upcoming">
-        <h2>Upcoming Game</h2>
-        <p> Team 1 vs Team 2</p>
-        <p> Month, day, Time, Stadium Name </p>
+        <h2>Next Upcoming Game</h2>
+        <p id="nextMatchTeams">Loading next match...</p>
+        <p id="nextMatchDate"></p>
+    </section>
+
+    <section class="matches" id="matches">
+        <h2>Premier League Matches</h2>
+        <div class="match-controls">
+            <input type="search" id="matchSearch" placeholder="Search team (e.g. Arsenal)" />
+            <select id="matchFilter">
+                <option value="upcoming">Upcoming Games</option>
+                <option value="previous">Previous Results</option>
+                <option value="all">All Games</option>
+            </select>
+            <select id="matchSort">
+                <option value="asc">Date: Earliest First</option>
+                <option value="desc">Date: Latest First</option>
+            </select>
+        </div>
+        <ul id="matchesList">
+            <li>Loading matches...</li>
+        </ul>
     </section>
 
     <section class="standings">
         <h2>League Standings</h2>
-        <ol>
-            <li>Team 1</li>
-            <li>Team 2</li>
-            <li>Team 3</li>
+        <ol id="standingsList">
+            <li>Loading standings...</li>
         </ol>
     </section>
+
+    <!-- Match Score & 1-10 Rating Modal -->
+    <div id="matchModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button id="closeModalBtn" class="close-btn">&times;</button>
+            <h2 id="modalTitle">Match Details</h2>
+            <p id="modalScore" class="modal-score"></p>
+            <p id="modalMeta"></p>
+
+            <div class="squads-container">
+                <div>
+                    <h3 id="homeSquadTitle">Home Players</h3>
+                    <div id="homeSquadList"></div>
+                </div>
+                <div>
+                    <h3 id="awaySquadTitle">Away Players</h3>
+                    <div id="awaySquadList"></div>
+                </div>
+            </div>
+
+            <div class="overall-rating-box">
+                <h3>Rate This Match (1–10)</h3>
+                <p id="overallMatchAvg"></p>
+                <div id="overallMatchButtons" class="rating-buttons"></div>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>

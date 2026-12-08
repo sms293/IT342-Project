@@ -4,54 +4,59 @@
     padding: 0;
     box-sizing: border-box;
     font-family: sans-serif;
-
 }
 
 body {
     background-color: black;
+    color: white;
+    min-height: 100vh;
+}
+
+#status {
+    text-align: center;
+    margin-top: 1em;
 }
 
 section {
     background-color: #3e3e3e;
     color: white;
-    margin: 1em;
-    padding: 1em;
+    padding: 1.5em;
     border-radius: 1em;
     margin: 30px auto;
 }
 
 .upcoming {
+    width: 90%;
+    max-width: 500px;
+    min-height: 150px;
+
+    & h2,
     & p {
-        margin: 1em;
+        margin: 0.75em 0;
         text-align: center;
     }
-
-    width: 30vw;
-    height: 30vh;
-
 }
 
 .standings {
+    width: 90%;
+    max-width: 800px;
+    min-height: 70vh;
+
+    & h2 {
+        text-align: center;
+        margin-bottom: 1em;
+    }
+
     & ol {
         margin: 1em;
         text-align: center;
         list-style-position: inside;
 
         & li {
-            margin: 1em;
-            text-align: center;
+            margin: 0.75em 0;
         }
     }
-
-    width: 70vw;
-    height: 70vh;
-
-
-
 }
-
-
-
 
 .navbar {
     background-color: #1b1b1b;
@@ -61,10 +66,7 @@ section {
         display: block;
         padding: 1em;
         text-decoration: none;
-        margin-top: 0;
-        margin-left: 1px;
-        margin-right: 1px;
-        margin-bottom: 1px;
+        margin: 0 1px 1px 1px;
         color: white;
     }
 
@@ -78,6 +80,7 @@ section {
 .menu {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
 
     & li,
     search {
@@ -94,46 +97,144 @@ section {
     }
 }
 
-#mySearch,
-#email,
-#password {
+#mySearch {
     border-radius: 1em;
+    border: 1px solid #666;
+    padding: 0.4em 0.8em;
     color: white;
     background-color: #3e3e3e;
-
+    width: 100%;
+    max-width: 220px;
 }
 
-section.login,
-section.register {
-    & div {
-        margin: 1em;
-    }
-
-    & a {
-        color: white;
-        text-align: center;
-        display: block;
-        margin: 1em auto;
-    }
+.star-btn {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-right: 0.4em;
 }
 
-section.login {
-    width: 50vw;
-    height: 35vh;
+.star-btn.active {
+    color: #f5c518;
+    /* Gold star */
 }
 
-section.register {
-    width: 50vw;
-    height: 40vh;
+.favorites-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    justify-content: center;
+    margin-top: 1em;
 }
 
-button {
-    border-radius: 1em;
+.fav-card {
+    background-color: #262626;
+    padding: 1em;
+    border-radius: 0.75em;
+    text-align: center;
+    min-width: 180px;
+}
+
+.match-item {
+    cursor: pointer;
+    padding: 0.5em;
+    border-radius: 0.5em;
+}
+
+.match-item:hover {
+    background-color: #555;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #2b2b2b;
     color: white;
-    background-color: #044159;
-    display: block;
-    width: 100px;
-    height: 25px;
-    margin: 0 auto;
-    font-size: 18px;
+    padding: 2em;
+    border-radius: 1em;
+    width: 90%;
+    max-width: 850px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.modal-score {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 0.5em 0;
+}
+
+.squads-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5em;
+    margin: 1.5em 0;
+}
+
+.player-rating-row {
+    background: #3a3a3a;
+    padding: 0.6em;
+    border-radius: 0.5em;
+    margin-bottom: 0.6em;
+    font-size: 0.9rem;
+}
+
+.rating-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 0.4em;
+}
+
+.rate-btn {
+    background: #1b1b1b;
+    color: white;
+    border: 1px solid #666;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+.rate-btn:hover {
+    background: #555;
+}
+
+.rate-btn.selected {
+    background: #f5c518;
+    color: black;
+    font-weight: bold;
+}
+
+.overall-rating-box {
+    border-top: 1px solid #555;
+    padding-top: 1em;
+    text-align: center;
+}
+
+.overall-rating-box .rating-buttons {
+    justify-content: center;
 }
